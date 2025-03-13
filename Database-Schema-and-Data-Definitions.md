@@ -32,3 +32,27 @@ For this project, we also chose to remove buildings such as Global Village 300 t
 
 The benefit of this identifier system means that we could add these buildings back in the future if we needed to, because there is enough space in between to add these identifiers, rather than relying on auto incrementing integer that just slowly drifts further and further away from the true building number As it encounters more buildings that share building numbers.
 
+### Locations
+The locations table builds on this building's table to identify a specific room. This room information is needed to effectively report broken devices to RIT's help desk form, which expects a room number to be provided.
+
+In addition to a reference to the building and an internal Auto-incrementing identifier, location entries in the database also have fields for floor number, room number, nickname, Whether or not the location is outside, GPS information (for map display) and an additional information field for notes.
+
+#### Room and floor numbering
+Because the room number and floor number are stored as integers, we again have to make some changes relative to the existing room numbering system To account for certain edge cases.
+
+RIT uses letters to denote floors below the ground, such as A and B, as used for rooms within the tunnel system.
+
+These need to be converted to integers to ensure they can be entered into the database.
+
+Since the room and floor number are stored separately, the floor number (the first digit) needs to be split off from the room number.
+
+these split room numbers are entirely integers already, and need no conversion beyond existing string to integer conversion.
+
+Floor numbers for any room above or at ground level also require no special conversion.
+
+
+If a floor number (the first digit of the overall rit room number) is below ground, then it needs to be converted to a negative number, indicating how far below the ground it is. For example, A becomes negative 1.
+
+There are also a couple of special case numbers, Notably, floor 0. This is used to handle elevators, which often exist on multiple floors and would otherwise require multiple location entries, which would be a lot of additional database work for minimal benefit.
+
+Other special case values might exist in the code but should be incredibly rare and should take values lower than -10 to avoid conflicts with anything else.
