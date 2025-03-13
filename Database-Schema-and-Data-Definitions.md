@@ -56,3 +56,9 @@ If a floor number (the first digit of the overall rit room number) is below grou
 There are also a couple of special case numbers, Notably, floor 0. This is used to handle elevators, which often exist on multiple floors and would otherwise require multiple location entries, which would be a lot of additional database work for minimal benefit.
 
 Other special case values might exist in the code but should be incredibly rare and should take values lower than -10 to avoid conflicts with anything else.
+
+
+#### Map Locations
+To enable locations to be displayed on the map, we also need a way of storing the GPS location to associate with each access point.
+
+This is done by storing the latitude and longitude with five decimal places of precision. Integer values are used at the database layer for simplicity, and a simple multiply or divide operation is performed when inserting or querying data so that the map can be provided with the proper values.
