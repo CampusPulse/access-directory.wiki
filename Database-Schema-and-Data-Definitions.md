@@ -11,6 +11,9 @@ https://docs.sqlalchemy.org/en/20/orm/inheritance.html#joined-table-inheritance
 
 These tables then refer to other tables for other pieces of information such as locations, buildings, images, tags, and other information.
 
+![CampusPulse Access DB](https://github.com/user-attachments/assets/0aca776d-711c-4478-9bce-117e05311840)
+
+
 
 ## Data Definitions
 
