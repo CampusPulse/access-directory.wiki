@@ -30,7 +30,7 @@ Next, a new identifier field should be created. While this field would normally 
 
 Because RIT's building numbers may occasionally contain letters, we need to adjust these identifiers to accommodate the letter system without using letters. To do this, start from building one and enter its ID as 10. Continue this pattern where the ID is the building number multiplied by 10 until you get to a building where the ID contains a letter. For these buildings, If multiplying by 10 gives you a building number That is duplicated with a previous entry, simply add one until you have a non-duplicate building number.
 
-For this project, we also chose to remove buildings such as Global Village 300 through 330, All of the annexes, the welcome center, and other buildings that were either not in Henrietta, or we knew to not contain elevators, door buttons, or other accessibility devices.
+For this project, we also chose to remove buildings such as Global Village 300 through 330, All of the annexes, the welcome center, and other buildings that were either not in Henrietta, or we knew do not contain elevators, door buttons, or other accessibility devices.
 
 
 The benefit of this identifier system means that we could add these buildings back in the future if we needed to, because there is enough space in between to add these identifiers, rather than relying on auto incrementing integer that just slowly drifts further and further away from the true building number As it encounters more buildings that share building numbers.
