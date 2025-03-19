@@ -65,3 +65,21 @@ Other special case values might exist in the code but should be incredibly rare 
 To enable locations to be displayed on the map, we also need a way of storing the GPS location to associate with each access point.
 
 This is done by storing the latitude and longitude with five decimal places of precision. Integer values are used at the database layer for simplicity, and a simple multiply or divide operation is performed when inserting or querying data so that the map can be provided with the proper values.
+
+
+
+### Status values
+In order to be able to track the status of each access point over time, a new database table is needed to store the status values. This allows each value to be stored with its own time stamp, notes, and reference to an existing access point, and allows queries for the current status to be made easily simply by sorting the status values by time filtering by access point and selecting the most recent value.
+
+
+This also allows for deeper analysis to be done across all of the data, such as quantifying how long it takes each type of access point to be fixed.
+
+In addition to the field mentioned above, the status value itself is stored as both an integer and a string.
+
+The integer component of this status denotes the general type, such as "broken" "fixing" "possibly fixed" "actually fixed" and "unknown". These types can be mapped to colors in the UI portions of the site to quickly convey the status.
+
+The string component of the status allows for a small amount of text to be passed to provide more detail. For example, if an elevator is waiting for parts to be delivered. It's status could be set to the value for “in progress” with the text being set to “parts ordered” resulting in a user interface with a yellow or orange background and the text “parts ordered”.
+
+While these values will likely be set from a predetermined list, the database is not designed to enforce the use of this list, enabling future flexibility in case other status types are needed.
+
+This also helps ensure that private information is less likely to be shared publicly by limiting the text in the status to a very short space in the user interface and thus requiring system admins to pick short values to be displayed rather than including long paragraphs as would likely be the case for a general notes field.
