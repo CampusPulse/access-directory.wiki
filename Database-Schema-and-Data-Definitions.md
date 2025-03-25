@@ -13,6 +13,7 @@ These tables then refer to other tables for other pieces of information such as 
 
 ![CampusPulse Access DB](https://github.com/user-attachments/assets/0aca776d-711c-4478-9bce-117e05311840)
 
+![UML diagram](https://github.com/user-attachments/assets/90c9cfc3-c7e9-47bf-8a51-5bb689add12f)
 
 
 ## Data Definitions
